@@ -2,7 +2,6 @@ import { useState, useRef, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import {
     Stethoscope,
-    Globe,
     Printer,
     Loader2,
     Check,
@@ -19,7 +18,7 @@ import ReceiptPreview from './components/ReceiptPreview';
 import ThemeCustomizer from './components/ThemeCustomizer';
 
 function App() {
-    const { t, i18n } = useTranslation();
+    const { t } = useTranslation();
     const [data, setData] = useState<ReceiptData>(() => {
         const saved = localStorage.getItem('receipt-data');
         if (saved) return JSON.parse(saved);
@@ -72,7 +71,6 @@ function App() {
         return localStorage.getItem('system-name') || '';
     });
 
-    const [language, setLanguage] = useState(i18n.language);
 
     useEffect(() => {
         try {
@@ -118,11 +116,6 @@ function App() {
         contentRef: previewPrintRef,
     });
 
-    const toggleLanguage = () => {
-        const nextLang = language === 'en' ? 'ar' : 'en';
-        i18n.changeLanguage(nextLang);
-        setLanguage(nextLang);
-    };
 
     const saveToCloud = async () => {
         setIsSaving(true);
@@ -154,13 +147,9 @@ function App() {
         }
     };
 
-    const isRTL = language === 'ar';
 
     return (
-        <div className={cn(
-            "min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-primary-500/30 pb-12",
-            isRTL ? "rtl" : "ltr"
-        )}>
+        <div className="min-h-screen bg-slate-50 text-slate-900 font-sans selection:bg-primary-500/30 pb-12">
             {/* Header */}
             <header className="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
@@ -174,13 +163,6 @@ function App() {
                     </div>
 
                     <div className="flex items-center gap-4">
-                        <button
-                            onClick={toggleLanguage}
-                            className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 hover:bg-slate-200 transition-colors text-xs font-semibold text-slate-600"
-                        >
-                            <Globe className="w-4 h-4" />
-                            {language === 'en' ? 'العربية' : 'English'}
-                        </button>
 
                         <button
                             onClick={saveToCloud}
@@ -250,7 +232,6 @@ function App() {
                             data={data}
                             logo={logo}
                             systemName={systemName}
-                            isRTL={isRTL}
                         />
 
                         <p className="mt-4 text-[10px] text-center text-slate-600">
@@ -300,7 +281,6 @@ function App() {
                                     data={data}
                                     logo={logo}
                                     systemName={systemName}
-                                    isRTL={isRTL}
                                 />
                             </div>
                         </div>

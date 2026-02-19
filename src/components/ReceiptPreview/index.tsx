@@ -6,17 +6,15 @@ interface ReceiptPreviewProps {
     data: ReceiptData;
     logo: string | null;
     systemName: string;
-    isRTL: boolean;
 }
 
 const ReceiptPreview = forwardRef<HTMLDivElement, ReceiptPreviewProps>(
-    ({ data, logo, systemName, isRTL }, ref) => {
+    ({ data, logo, systemName }, ref) => {
         // Return only Jinnah Hospital layout
         return (
             <div
                 ref={ref}
                 className="w-full bg-white text-black p-8 shadow-md rounded-sm overflow-hidden text-[12px] font-sans h-full min-h-[1000px] relative print:p-[10mm] print:shadow-none print:w-[210mm] print:min-h-[277mm] print:flex print:flex-col"
-                style={{ direction: isRTL ? 'rtl' : 'ltr' }}
             >
                 <style>
                     {`

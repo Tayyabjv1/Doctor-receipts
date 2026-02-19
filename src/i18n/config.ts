@@ -28,33 +28,6 @@ const resources = {
             "template.classic": "Classic",
             "template.minimal": "Minimal"
         }
-    },
-    ar: {
-        translation: {
-            "app.title": "مولد إيصالات الطبيب",
-            "app.subtitle": "قم بإنشاء إيصالات طبية احترافية في ثوانٍ",
-            "form.hospital_name": "اسم المستشفى",
-            "form.doctor_name": "اسم الطبيب",
-            "form.patient_name": "اسم المريض",
-            "form.patient_age": "العمر",
-            "form.patient_gender": "الجنس",
-            "form.date": "التاريخ",
-            "form.diagnosis": "التشخيص",
-            "form.medicines": "الأدوية",
-            "form.add_medicine": "إضافة دواء",
-            "form.medicine_name": "اسم الدواء",
-            "form.dosage": "الجرعة",
-            "form.duration": "المدة",
-            "form.notes": "تعليمات/ملاحظات",
-            "form.generate": "إنشاء إيصال",
-            "customizer.title": "تخصيص القالب",
-            "customizer.theme_color": "لون السمة",
-            "customizer.font": "نمط الخط",
-            "customizer.logo": "رفع الشعار",
-            "template.modern": "حديث",
-            "template.classic": "كلاسيكي",
-            "template.minimal": "بسيط"
-        }
     }
 };
 
